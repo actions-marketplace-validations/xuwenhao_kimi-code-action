@@ -8,6 +8,11 @@ on:
   pull_request:
     types: [opened, synchronize, ready_for_review, reopened]
 
+# Keep only the latest review run for each pull request.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   review-with-tracking:
     # Opt in with the KIMI_REVIEW_ENABLED Actions variable while the API is unreliable.
